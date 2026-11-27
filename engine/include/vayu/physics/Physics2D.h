@@ -138,6 +138,17 @@ public:
         }
     }
 
+    /// Calls fn(BodyId a, BodyId b, Vec2 point, Vec2 normal, f32 depth) for every contact point of
+    /// every touching pair (sensors excluded). Meant for debug drawing.
+    template <class F>
+    void forEachContact(F&& fn) const {
+        for (const auto& entry : manifolds_) {
+            const Manifold& m = entry.second;
+            if (m.sensor) continue;
+            for (int k = 0; k < m.count; ++k) fn(idOf(m.a), idOf(m.b), m.points[k].point, m.normal, m.points[k].depth);
+        }
+    }
+
     // ---- state (all return neutral values for invalid ids)
     Vec2 position(BodyId id) const;
     f32 angle(BodyId id) const;
