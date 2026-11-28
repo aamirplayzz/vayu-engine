@@ -11,7 +11,6 @@ option(VAYU_BUILD_TESTS        "Build the unit tests"                      ${VAY
 option(VAYU_BUILD_SAMPLES      "Build the sample games"                    ON)
 option(VAYU_WARNINGS_AS_ERRORS "Treat compiler warnings as errors"         OFF)
 option(VAYU_SANITIZE           "Enable ASan + UBSan (desktop builds only)" OFF)
-set(VAYU_ANDROID_SAMPLE "bouncy_balls" CACHE STRING "Sample packaged into the Android app")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -42,6 +41,10 @@ function(vayu_set_warnings target)
   endif()
 endfunction()
 
+if(VAYU_BUILD_TESTS)
+  enable_testing()
+endif()
+
 add_subdirectory(engine)
 
 if(VAYU_BUILD_SAMPLES)
@@ -49,6 +52,5 @@ if(VAYU_BUILD_SAMPLES)
 endif()
 
 if(VAYU_BUILD_TESTS)
-  enable_testing()
   add_subdirectory(tests)
 endif()
