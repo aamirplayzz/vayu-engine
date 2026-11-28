@@ -11,6 +11,7 @@ option(VAYU_BUILD_TESTS        "Build the unit tests"                      ${VAY
 option(VAYU_BUILD_SAMPLES      "Build the sample games"                    ON)
 option(VAYU_WARNINGS_AS_ERRORS "Treat compiler warnings as errors"         OFF)
 option(VAYU_SANITIZE           "Enable ASan + UBSan (desktop builds only)" OFF)
+option(VAYU_BUILD_GLES_CHECK   "Build tools/gles_check, a desktop test of the OpenGL ES back end" OFF)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -49,6 +50,13 @@ add_subdirectory(engine)
 
 if(VAYU_BUILD_SAMPLES)
   add_subdirectory(samples)
+endif()
+
+if(VAYU_BUILD_GLES_CHECK)
+  if(NOT VAYU_WITH_GLES3 OR NOT VAYU_BUILD_SAMPLES)
+    message(FATAL_ERROR "VAYU_BUILD_GLES_CHECK needs -DVAYU_WITH_GLES3=ON and -DVAYU_BUILD_SAMPLES=ON")
+  endif()
+  add_subdirectory(tools/gles_check)
 endif()
 
 if(VAYU_BUILD_TESTS)
