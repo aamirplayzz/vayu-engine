@@ -58,4 +58,4 @@ jobs:
           gh release create latest VayuShowcase.apk \
             --target "$GITHUB_SHA" \
             --title "Vayu Showcase - latest build" \
-            --notes "Debug build of the Vayu engine showcase for Android 8.0+ (64-bit ARM), built from commit $GITHUB_SHA. Download VayuShowcase.apk on the phone and open it; Android will ask to allow installing apps from this source."
+            --notes "Debug build of the Vayu engine showcase for Android 8.0+ (ARM 64/32-bit and x86_64), built from commit $GITHUB_SHA. Download VayuShowcase.apk on the phone and open it; Android will ask to allow installing apps from this source."
