@@ -21,6 +21,9 @@ public:
     virtual void stop() = 0;
     /// Output sample rate in Hz. Valid after a successful start().
     virtual u32 sampleRate() const = 0;
+    /// Called once per frame from the game thread while the device is running. A device that lost its
+    /// output (headphones unplugged, audio server restarted) reopens it here.
+    virtual void update() {}
 };
 
 /// A silent device with no thread. Tests and headless runs drive it by hand with pump().

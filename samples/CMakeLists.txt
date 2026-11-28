@@ -15,7 +15,9 @@ if(ANDROID)
   add_library(vayu_app SHARED showcase/main_android.cpp)
   target_link_libraries(vayu_app PRIVATE vayu_showcase)
   # native_app_glue is a static library: keep the entry point NativeActivity looks up.
-  target_link_options(vayu_app PRIVATE -u ANativeActivity_onCreate)
+  target_link_options(vayu_app PRIVATE "SHELL:-u ANativeActivity_onCreate")
+  # Phones with 16 KB memory pages need native libraries aligned to 16 KB (harmless on 4 KB devices).
+  target_link_options(vayu_app PRIVATE "-Wl,-z,max-page-size=16384")
   vayu_set_warnings(vayu_app)
 else()
   add_executable(showcase_headless showcase/main_headless.cpp)

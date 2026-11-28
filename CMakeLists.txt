@@ -22,6 +22,13 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
 endif()
 
+if(ANDROID)
+  # Gradle builds the debug variant of the APK with CMAKE_BUILD_TYPE=Debug, i.e. -O0: far too slow to
+  # play. Keep the debug information but optimise.
+  set(CMAKE_C_FLAGS_DEBUG "-O2 -g")
+  set(CMAKE_CXX_FLAGS_DEBUG "-O2 -g")
+endif()
+
 if(VAYU_SANITIZE AND NOT ANDROID)
   add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined)
   add_link_options(-fsanitize=address,undefined)

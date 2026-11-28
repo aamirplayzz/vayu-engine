@@ -1,0 +1,7 @@
+/* Minimal stand-in for the NDK's <android/keycodes.h>; see syntax_check.sh. */
+#pragma once
+enum {
+    AKEYCODE_UNKNOWN = 0, AKEYCODE_BACK = 4, AKEYCODE_DPAD_UP = 19, AKEYCODE_DPAD_DOWN = 20, AKEYCODE_DPAD_LEFT = 21,
+    AKEYCODE_DPAD_RIGHT = 22, AKEYCODE_VOLUME_UP = 24, AKEYCODE_VOLUME_DOWN = 25, AKEYCODE_SPACE = 62,
+    AKEYCODE_ENTER = 66, AKEYCODE_MENU = 82, AKEYCODE_ESCAPE = 111
+};

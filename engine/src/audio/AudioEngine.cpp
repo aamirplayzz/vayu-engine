@@ -99,6 +99,7 @@ void AudioEngine::stopMusic(f32 fadeSeconds) {
 }
 
 void AudioEngine::update(f32 dt) {
+    if (device_ && running_) device_->update();
     for (usize i = 0; i < fades_.size();) {
         Fade& f = fades_[i];
         f.elapsed += dt;
