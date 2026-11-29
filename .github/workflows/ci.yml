@@ -1,0 +1,47 @@
+name: CI
+
+# Builds the engine on a desktop and runs every test. The Android APK has its own workflow.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: gcc, release
+            cxx: g++
+            type: Release
+            sanitize: 'OFF'
+          - name: clang, debug, ASan + UBSan
+            cxx: clang++
+            type: Debug
+            sanitize: 'ON'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=${{ matrix.type }}
+          -DCMAKE_CXX_COMPILER=${{ matrix.cxx }}
+          -DVAYU_SANITIZE=${{ matrix.sanitize }}
+          -DVAYU_WARNINGS_AS_ERRORS=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Unit tests and the showcase self-test
+        run: ctest --test-dir build --output-on-failure
+
+      - name: The Android-only sources still compile (against stand-ins for the NDK headers)
+        run: tools/android_stubs/syntax_check.sh ${{ matrix.cxx }}
